@@ -12,6 +12,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = os.environ.get("CHAT_ID", "")
+ENABLE_SCHEDULED_ASSET_REPORT = os.environ.get("ENABLE_SCHEDULED_ASSET_REPORT", "false").strip().lower() in ("1", "true", "yes", "on")
 
 KIS_APP_KEY = os.environ.get("KIS_APP_KEY", "")
 KIS_APP_SECRET = os.environ.get("KIS_APP_SECRET", "")
@@ -467,7 +468,8 @@ async def main() -> None:
     )
 
     scheduler = AsyncIOScheduler(timezone=KST)
-    scheduler.add_job(scheduled_report, "cron", hour=10, minute=0)
+    if ENABLE_SCHEDULED_ASSET_REPORT:
+        scheduler.add_job(scheduled_report, "cron", hour=10, minute=0)
     scheduler.add_job(scheduled_checklist, "cron", hour=19, minute=0)
     scheduler.start()
 
