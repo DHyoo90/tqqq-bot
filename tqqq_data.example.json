@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "TQQQ": {
+      "total_budget": 4680.0,
+      "round_unit": 117.0,
+      "avg_price": 59.96,
+      "shares": 1,
+      "current_round": 2,
+      "total_invested": 59.96,
+      "enabled": true
+    },
+    "SOXL": {
+      "total_budget": 4680.0,
+      "round_unit": 117.0,
+      "avg_price": 0.0,
+      "shares": 0,
+      "current_round": 1,
+      "total_invested": 0.0,
+      "enabled": true
+    }
+  }
+}
